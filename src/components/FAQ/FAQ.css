@@ -1,0 +1,620 @@
+
+/* ========================================
+   FAQ Component - Design System
+======================================== */
+
+.faq-section {
+  --faq-primary: #2563eb;
+  --faq-primary-dark: #1d4ed8;
+  --faq-heading: #10213c;
+  --faq-text: #64748b;
+  --faq-background: #f5f7fb;
+  --faq-white: #ffffff;
+  --faq-border: #e0e5ed;
+  --faq-light-blue: #e8eef9;
+
+  --faq-radius: 12px;
+  --faq-transition: 0.3s ease;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 96px 32px;
+  background-color: var(--faq-background);
+  color: var(--faq-heading);
+}
+
+.faq-section,
+.faq-section * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Main Container
+======================================== */
+
+.faq-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 64px;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   Left and Right Columns
+======================================== */
+
+.faq-intro {
+  min-width: 0;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ========================================
+   Introduction Section
+======================================== */
+
+.faq-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 20px;
+
+  color: var(--faq-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.faq-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--faq-primary);
+}
+
+.faq-title {
+  margin: 0 0 20px;
+
+  color: var(--faq-heading);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  overflow-wrap: anywhere;
+}
+
+.faq-description {
+  margin: 0;
+
+  color: var(--faq-text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Contact Card
+======================================== */
+
+.faq-contact-card {
+  margin-top: 36px;
+  padding: 28px;
+
+  background-color: var(--faq-light-blue);
+  border: 1px solid #dce5f5;
+  border-radius: 16px;
+}
+
+.faq-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+
+  background-color: var(--faq-white);
+  color: var(--faq-primary);
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.06);
+}
+
+.faq-contact-card h3 {
+  margin: 0 0 10px;
+
+  color: var(--faq-heading);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.faq-contact-card p {
+  margin: 0;
+
+  color: var(--faq-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Contact Link
+======================================== */
+
+.faq-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+
+  color: var(--faq-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color var(--faq-transition);
+}
+
+.faq-contact-link span {
+  transition: transform var(--faq-transition);
+}
+
+.faq-contact-link:hover {
+  color: var(--faq-primary-dark);
+}
+
+.faq-contact-link:hover span {
+  transform: translateX(4px);
+}
+
+.faq-contact-link:focus-visible {
+  outline: 2px solid var(--faq-primary);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* ========================================
+   Accordion Card
+======================================== */
+
+.faq-item {
+  min-width: 0;
+
+  background-color: var(--faq-white);
+  border: 1px solid var(--faq-border);
+  border-radius: var(--faq-radius);
+
+  transition:
+    border-color var(--faq-transition),
+    box-shadow var(--faq-transition);
+}
+
+/* Active accordion card */
+
+.faq-item.is-open {
+  border-color: #93b5ef;
+
+  box-shadow: 0 4px 20px
+    rgba(37, 99, 235, 0.06);
+}
+
+/* ========================================
+   Question Heading
+======================================== */
+
+.faq-question {
+  margin: 0;
+}
+
+/* ========================================
+   Accordion Trigger Button
+======================================== */
+
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 72px;
+  padding: 22px 24px;
+
+  background: transparent;
+  border: none;
+  border-radius: var(--faq-radius);
+
+  color: var(--faq-heading);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    color var(--faq-transition),
+    background-color var(--faq-transition);
+}
+
+/* ========================================
+   Question Number
+======================================== */
+
+.faq-number {
+  flex-shrink: 0;
+
+  color: var(--faq-primary);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Question Text
+======================================== */
+
+.faq-question-text {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* Active question text */
+
+.is-open .faq-question-text {
+  color: var(--faq-primary);
+}
+
+/* ========================================
+   Hover Effects
+======================================== */
+
+@media (hover: hover) {
+  .faq-item:hover {
+    border-color: #93b5ef;
+  }
+
+  .faq-trigger:hover {
+    color: var(--faq-primary);
+  }
+}
+
+/* ========================================
+   Keyboard Accessibility
+======================================== */
+
+.faq-trigger:focus-visible {
+  outline: 3px solid var(--faq-primary);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Answer Typography
+======================================== */
+
+.faq-answer-inner {
+  min-width: 0;
+}
+
+.faq-answer p {
+  margin: 0 24px 0 54px;
+  padding: 16px 0 24px;
+
+  border-top: 1px solid var(--faq-border);
+
+  color: var(--faq-text);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Accordion Plus/Minus Icon
+======================================== */
+
+.faq-icon {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+
+  background-color: var(--faq-background);
+  color: var(--faq-primary);
+  border-radius: 50%;
+
+  transition:
+    background-color var(--faq-transition),
+    color var(--faq-transition);
+}
+
+/* Horizontal and vertical lines */
+
+.faq-icon .icon-horizontal,
+.faq-icon .icon-vertical {
+  position: absolute;
+
+  width: 14px;
+  height: 2px;
+
+  background-color: currentColor;
+  border-radius: 2px;
+}
+
+/* Vertical line creates the plus icon */
+
+.faq-icon .icon-vertical {
+  transform: rotate(90deg);
+
+  transition:
+    transform var(--faq-transition),
+    opacity var(--faq-transition);
+}
+
+/* Expanded icon background */
+
+.is-open .faq-icon {
+  background-color: var(--faq-light-blue);
+  color: var(--faq-primary);
+}
+
+/* Convert plus into minus */
+
+.is-open .icon-vertical {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+/* ========================================
+   Accordion Expand/Collapse Animation
+======================================== */
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease,
+    visibility 0.35s;
+}
+
+/* Expanded answer */
+
+.is-open .faq-answer {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Prevent content overflow during animation */
+
+.faq-answer-inner {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ========================================
+   Tablet Responsive Layout
+======================================== */
+
+@media (max-width: 1024px) {
+  .faq-section {
+    padding: 72px 28px;
+  }
+
+  .faq-container {
+    gap: 40px;
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .faq-title {
+    font-size: 38px;
+  }
+
+  .faq-contact-card {
+    padding: 24px;
+  }
+
+  .faq-trigger {
+    padding: 18px 20px;
+    gap: 12px;
+  }
+
+  .faq-answer p {
+    margin: 0 20px 0 48px;
+  }
+}
+
+/* ========================================
+   Mobile and Small Tablet Layout
+======================================== */
+
+@media (max-width: 767px) {
+  .faq-section {
+    padding: 56px 24px;
+    min-height: auto;
+  }
+
+  .faq-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .faq-intro {
+    display: contents;
+  }
+
+  .faq-label {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .faq-title {
+    order: 2;
+    font-size: 36px;
+    margin: -14px 0 0;
+    letter-spacing: -1.2px;
+  }
+
+  .faq-description {
+    order: 3;
+    margin-top: -12px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .faq-list {
+    order: 4;
+    gap: 12px;
+  }
+
+  .faq-contact-card {
+    order: 5;
+    margin-top: 0;
+    padding: 24px;
+  }
+
+  .faq-trigger {
+    min-height: 64px;
+    padding: 16px 18px;
+    font-size: 15px;
+    gap: 12px;
+  }
+
+  .faq-answer p {
+    margin: 0 18px 0 44px;
+    padding: 14px 0 20px;
+    font-size: 14px;
+  }
+
+  .faq-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ========================================
+   Small Mobile Screens
+======================================== */
+
+@media (max-width: 480px) {
+  .faq-section {
+    padding: 40px 16px;
+  }
+
+  .faq-container {
+    gap: 24px;
+  }
+
+  .faq-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .faq-title {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .faq-description {
+    font-size: 14px;
+  }
+
+  .faq-trigger {
+    padding: 16px 14px;
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .faq-number {
+    font-size: 11px;
+  }
+
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq-answer p {
+    margin: 0 14px 0 14px;
+    padding: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .faq-contact-card {
+    padding: 20px;
+  }
+
+  .faq-contact-card h3 {
+    font-size: 18px;
+  }
+}
+
+/* ========================================
+   Extra Small Mobile Screens
+======================================== */
+
+@media (max-width: 360px) {
+  .faq-section {
+    padding: 32px 12px;
+  }
+
+  .faq-title {
+    font-size: 28px;
+  }
+
+  .faq-trigger {
+    gap: 8px;
+    padding: 14px 12px;
+  }
+
+  .faq-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ========================================
+   Reduced Motion Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-section *,
+  .faq-section *::before,
+  .faq-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
